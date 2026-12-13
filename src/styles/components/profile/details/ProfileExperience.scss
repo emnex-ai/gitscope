@@ -1,0 +1,65 @@
+@use '../../../abstracts/mixins' as *;
+@use '../../../abstracts/animation';
+@use '../../../abstracts/responsive' as bp;
+
+.profile-experience {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+
+  margin-top: 2.6rem;
+  padding: 1.7rem;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      color-mix(in srgb, #a78bfa 18%, transparent),
+      transparent 65%
+    ),
+    var(--bg-tertiary);
+  border: 1px solid color-mix(in srgb, #a78bfa 18%, transparent);
+  border-radius: 1.4rem;
+
+  &__icon {
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 4.2rem;
+    height: 4.2rem;
+    background-color: color-mix(in srgb, #a78bfa 12%, transparent);
+    color: #a78bfa;
+    border-radius: var(--radius);
+
+    svg {
+      width: 1.9rem;
+      height: 1.9rem;
+      color: currentColor;
+      stroke: currentColor;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    min-width: 0;
+
+    &--label,
+    &--text {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      transition: color 0.25s ease;
+    }
+
+    &--value {
+      font-weight: 600;
+      font-size: var(--fz-xxs);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: 'tnum';
+      color: inherit;
+      line-height: 1.3;
+    }
+  }
+}

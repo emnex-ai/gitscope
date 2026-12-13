@@ -53,48 +53,55 @@ const LocalTime = ({ location }: LocalTimeProps) => {
     <motion.aside
       variants={fadeUpVariants}
       transition={{ duration: 0.3 }}
-      className='current-time-card'
-      aria-labelledby='current-time-title'
+      className='local-time'
+      aria-labelledby='local-time-title'
     >
-      <div className='current-time-card__container'>
-        <header className='current-time-card__header'>
-          <div className='current-time-card__icon' aria-hidden='true'>
-            <ClockIcon size={20} />
+      <div className='local-time__container'>
+        <header className='local-time__header'>
+          <div className='local-time__icon' aria-hidden='true'>
+            <ClockIcon
+              size={20}
+              strokeWidth={1.8}
+              role='img'
+              aria-hidden='true'
+              focusable='false'
+            />
           </div>
 
-          <div className='current-time-card__content'>
-            <h2 id='current-time-title' className='current-time-card__title'>
+          <div className='local-time__content'>
+            <h2 id='current-time-title' className='local-time__title'>
               Local time
             </h2>
 
-            <p className='current-time-card__description'>Current timezone</p>
+            <p className='local-time__description'>Current timezone</p>
           </div>
         </header>
 
-        <div className='current-time-card__body'>
-          <strong className='current-time-card__time'>{time}</strong>
+        <div className='local-time__body'>
+          <strong className='local-time__time'>{time}</strong>
 
-          <div className='current-time-card__timezone'>
-            <GlobeIcon size={16} />
+          <div className='local-time__timezone'>
+            <GlobeIcon
+              size={16}
+              strokeWidth={1.8}
+              role='img'
+              aria-hidden='true'
+              focusable='false'
+            />
 
-            <span className='current-time-card__timezone--value'>
-              {timezone}
-            </span>
+            <span className='local-time__timezone--value'>{timezone}</span>
           </div>
         </div>
 
-        <footer className='current-time-card__footer'>
+        <footer className='local-time__footer'>
           <time
             dateTime={formattedWeekDay}
-            className='current-time-card__footer--week'
+            className='local-time__footer--week'
           >
             {formattedWeekDay}
           </time>
 
-          <time
-            dateTime={formattedDate}
-            className='current-time-card__footer--date'
-          >
+          <time dateTime={formattedDate} className='local-time__footer--date'>
             {formattedDate}
           </time>
         </footer>

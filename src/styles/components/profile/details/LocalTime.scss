@@ -2,7 +2,7 @@
 @use '../../../abstracts/animation';
 @use '../../../abstracts/responsive' as bp;
 
-.current-time-card {
+.local-time {
   min-height: 100%;
   padding: 2.4rem;
   background-color: var(--bg-tertiary);

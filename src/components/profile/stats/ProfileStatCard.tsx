@@ -15,10 +15,10 @@ type CustomCSSProperties = React.CSSProperties & {
 };
 
 const ACCENT_COLORS: Record<ProfileStat['accent'], string> = {
-  purple: '#a78bfa',
-  blue: '#60a5fa',
-  green: '#34d399',
-  amber: '#fbbf24',
+  purple: '#A78BFA',
+  blue: '#60A5FA',
+  green: '#34D399',
+  amber: '#FBBF24',
 };
 
 const ProfileStatCard = ({

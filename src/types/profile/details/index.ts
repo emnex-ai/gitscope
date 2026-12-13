@@ -8,7 +8,7 @@ export interface ProfileInformationData {
   created_at: string;
 }
 
-export interface ProfileInformationItem {
+export interface ProfileInformationItemType {
   id: string;
   label: string;
   value: string | null;

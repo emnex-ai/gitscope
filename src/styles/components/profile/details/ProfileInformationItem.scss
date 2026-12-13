@@ -1,0 +1,107 @@
+@use '../../../abstracts/mixins' as *;
+@use '../../../abstracts/animation';
+@use '../../../abstracts/responsive' as bp;
+
+.profile-information-item {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+
+  min-width: 0;
+  padding: 1rem 0;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
+
+  &:not(:last-child) {
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+
+    @media (prefers-reduced-motion: reduce) {
+      transform: none;
+    }
+
+    &:not(:last-child) {
+      border-color: color-mix(
+        in srgb,
+        var(--accent-color, --color-blue-800) 20%,
+        transparent
+      );
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 3.6rem;
+    height: 3.6rem;
+    background-color: color-mix(
+      in srgb,
+      var(--accent-color, var(--color-blue-800)) 7%,
+      transparent
+    );
+    color: var(--accent-color, var(--color-blue-800));
+    border-radius: 1rem;
+
+    svg {
+      width: 1.7rem;
+      height: 1.7rem;
+      color: currentColor;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    min-width: 0;
+
+    &--label {
+      text-transform: capitalize;
+      font-size: var(--fz-xs);
+      color: var(--text-muted);
+      transition: color 0.25s ease;
+    }
+
+    &--value {
+      font-weight: 500;
+      font-size: var(--fz-sm);
+      word-break: break-word;
+      color: inherit;
+      overflow-wrap: anywhere;
+      transition: color 0.25s ease;
+
+      &:hover {
+        color: var(--accent-color, var(--color-blue-800));
+      }
+    }
+
+    &--link {
+      &:link,
+      &:visited {
+        position: relative;
+
+        @include animated-underline(
+          $hoverColor: var(--accent-color, var(--color-blue-800))
+        );
+      }
+    }
+
+    &--empty {
+      font-size: var(--fz-md);
+      color: var(--text-muted);
+      transition: color 0.25s ease;
+    }
+  }
+}
