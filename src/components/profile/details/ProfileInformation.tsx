@@ -92,20 +92,11 @@ const ProfileInformation = ({ profile }: ProfileInformationProps) => {
           description='Personal information about you.'
         /> */}
 
-        <header className='profile-information__header'>
-          <div className='profile-information__heading'>
-            <h2
-              id='profile-information-title'
-              className='profile-information__heading--title'
-            >
-              Profile information
-            </h2>
-
-            <p className='profile-information__heading--description'>
-              A little more about this developer.
-            </p>
-          </div>
-        </header>
+        <ProfileHeading
+          id='profile-information-title'
+          title='Profile information'
+          description='A little more about this developer.'
+        />
 
         <div className='profile-information__list'>
           {information.map((item) => (
@@ -113,7 +104,7 @@ const ProfileInformation = ({ profile }: ProfileInformationProps) => {
           ))}
         </div>
 
-        <ProfileExperience yearsOnGitHub={yearsOnGitHub} />
+        <ProfileExperience value={yearsOnGitHub} />
       </div>
     </div>
   );

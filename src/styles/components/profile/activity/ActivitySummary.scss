@@ -1,14 +1,21 @@
+@use '../../../abstracts/mixins' as *;
+@use '../../../abstracts/animation';
 @use '../../../abstracts/responsive' as bp;
 
 .activity-summary {
   width: 100%;
-  max-width: 100rem;
+  max-width: 140rem;
+  min-width: 0;
   margin-inline: auto;
-  // padding: 2.4rem;
-  // background-color: var(--bg-tertiary);
-  // border: 1px solid var(--border);
-  // border-radius: var(--radius);
-  // transition: var(--transition);
+  padding: 4rem 8rem 4rem;
+
+  @media (max-width: 56.25em) {
+    padding: 4rem 3.2rem 4rem;
+  }
+
+  @media (max-width: 25em) {
+    padding: 3rem 1.6rem 4rem;
+  }
 
   &__container {
     display: flex;
@@ -27,13 +34,15 @@
   }
 
   &__total {
-    font-weight: 500;
+    flex-shrink: 0;
+
+    font-weight: 600;
     font-size: var(--fz-xs);
     white-space: nowrap;
     padding: 0.8rem 1.4rem;
-    background-color: color-mix(in srgb, var(--icon) 7%, transparent);
-    color: var(--icon);
-    border-radius: 10rem;
+    background-color: color-mix(in srgb, var(--color-blue-800) 7%, transparent);
+    color: var(--color-blue-800);
+    border-radius: 99.9rem;
     user-select: none;
     pointer-events: none;
 
@@ -52,11 +61,11 @@
     gap: 2rem;
 
     @include bp.md {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(min-content, 1fr));
     }
 
     @media (max-width: 37.5em) {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(min-content, 1fr);
     }
   }
 }

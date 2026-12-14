@@ -1,14 +1,9 @@
 'use client';
 
-import millify from 'millify';
-import clsx from 'clsx';
 import { motion } from 'framer-motion';
-import {
-  ArrowUpRightIcon,
-  ClockIcon,
-  GitForkIcon,
-  StarIcon,
-} from 'lucide-react';
+import clsx from 'clsx';
+import { ArrowUpRight, Clock, GitFork, Star } from 'lucide-react';
+import millify from 'millify';
 
 import { getLanguageColor } from '@/utils/getLanguageColor';
 import { RepositoryCardProps } from '@/types/profile/repository.card.type';
@@ -41,18 +36,18 @@ const RepositoryCard = ({
 
   const items = [
     {
-      id: 1,
-      icon: StarIcon,
+      id: 'stars',
+      icon: Star,
       value: millify(stargazers_count),
     },
     {
-      id: 2,
-      icon: GitForkIcon,
+      id: 'forks',
+      icon: GitFork,
       value: millify(forks_count),
     },
     {
-      id: 3,
-      icon: ClockIcon,
+      id: 'updated',
+      icon: Clock,
       value: updated,
     },
   ];
@@ -84,7 +79,7 @@ const RepositoryCard = ({
             className='repository-card__header--link'
             aria-label={`Open ${name} repository`}
           >
-            <ArrowUpRightIcon
+            <ArrowUpRight
               size={20}
               strokeWidth={1.8}
               role='img'
@@ -100,11 +95,6 @@ const RepositoryCard = ({
           </p>
 
           <div className='repository-card__language'>
-            <span
-              className='repository-card__language--dot'
-              aria-hidden='true'
-            />
-
             <span className='repository-card__language--value'>
               {language ?? 'Unknown'}
             </span>

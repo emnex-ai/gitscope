@@ -15,8 +15,7 @@
       background-color 0.25s ease,
       border-color 0.25s ease,
       box-shadow 0.25s ease,
-      transform 0.25s ease
-      ;
+      transform 0.25s ease;
 
     &:hover {
       transform: translateY(-4px) !important;
@@ -86,8 +85,7 @@
         }
       }
 
-      &:focus,
-      &:focus-visible {
+      &:focus {
         outline: none;
       }
 
@@ -99,12 +97,6 @@
           opacity: 1;
         }
       }
-
-      &:disabled {
-        opacity: 0.7;
-        user-select: none;
-        pointer-events: none;
-      }
     }
   }
 
@@ -113,18 +105,19 @@
     flex-direction: column;
     gap: 2rem;
 
+    min-width: 0;
     margin-top: 1.6rem;
   }
 
   &__description {
     display: -webkit-box;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
 
     overflow: hidden;
 
-    min-height: 5rem;
+    min-height: 4.25rem;
     font-size: var(--fz-xxs);
     color: var(--text-muted);
     transition: color 0.25s ease;
@@ -145,7 +138,9 @@
     border: 1px solid color-mix(in srgb, var(--accent-color) 18%, transparent);
     border-radius: 100rem;
 
-    &--dot {
+    &::before {
+      content: '';
+
       width: 1.2rem;
       height: 1.2rem;
       background-color: var(--accent-color);

@@ -9,7 +9,13 @@ const DATE_FORMATTER_SHORT = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
 });
 
-export const formatDate = (date: Date | string, month?: boolean) => {
+export const formatDate = (createdAt: Date | string, month?: boolean) => {
+  const date = new Date(createdAt);
+
+  if (Number.isNaN(date.getTime())) {
+    return 'Unknown';
+  }
+
   const FORMATTER = month ? DATE_FORMATTER_SHORT : DATE_FORMATTER_LONG;
-  return FORMATTER.format(new Date(date));
+  return FORMATTER.format(date);
 };

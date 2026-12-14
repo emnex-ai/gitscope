@@ -4,20 +4,31 @@
 
 .language-distribution {
   width: 100%;
-  max-width: 80rem;
+  max-width: 100rem;
+  min-width: 0;
   margin-inline: auto;
-  padding: 2.4rem;
-  background-color: var(--bg-tertiary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease;
+  padding: 4rem 8rem 4rem;
+
+  @media (max-width: 56.25em) {
+    padding: 4rem 3.2rem 4rem;
+  }
+
+  @media (max-width: 25em) {
+    padding: 3rem 1.6rem 4rem;
+  }
 
   &__container {
     display: flex;
     flex-direction: column;
     gap: 3rem;
+
+    padding: 2.4rem;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease;
   }
 
   &__header {
@@ -32,13 +43,17 @@
   }
 
   &__count {
-    font-weight: 500;
+    font-weight: 600;
     font-size: var(--fz-xxs);
     white-space: nowrap;
     padding: 0.6rem 1rem;
-    background-color: color-mix(in srgb, var(--icon) 7%, transparent);
-    color: var(--icon);
-    border-radius: 10rem;
+    background-color: color-mix(
+      in srgb,
+      var(--color-purple-500, --color-blue-800) 7%,
+      transparent
+    );
+    color: var(--color-purple-500, --color-blue-800);
+    border-radius: 99.9rem;
     user-select: none;
     pointer-events: none;
 
@@ -57,7 +72,7 @@
     gap: 4rem;
 
     @include bp.md {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(min-content, 1fr);
     }
   }
 }

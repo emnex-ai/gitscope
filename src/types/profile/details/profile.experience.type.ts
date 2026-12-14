@@ -1,5 +1,5 @@
 export interface ProfileExperienceProps {
-  yearsOnGitHub: number | null;
+  value: number | null;
   className?: string;
   style?: React.CSSProperties;
 }

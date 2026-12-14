@@ -5,7 +5,7 @@ import { ProfileExperienceProps } from '@/types/profile/details/profile.experien
 import '../../../styles/components/profile/details/ProfileExperience.scss';
 
 const ProfileExperience = ({
-  yearsOnGitHub,
+  value,
   className,
   style,
 }: ProfileExperienceProps) => {
@@ -27,9 +27,9 @@ const ProfileExperience = ({
         </span>
 
         <strong className='profile-experience__content--value'>
-          {yearsOnGitHub === null
+          {value === null
             ? 'Unknown'
-            : `${yearsOnGitHub} ${yearsOnGitHub === 1 ? 'year' : 'years'}`}
+            : `${value} ${value === 1 ? 'year' : 'years'}`}
         </strong>
 
         <small className='profile-experience__content--text'>
