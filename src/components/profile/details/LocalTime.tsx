@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import clsx from 'clsx';
 import { Clock3, Globe2, MapPin } from 'lucide-react';
 
 import { getTimezone } from '@/utils/profile/getTimezone';
@@ -8,8 +9,8 @@ import { LocalTimeProps } from '@/types/profile/details/local.time.type';
 
 import '../../../styles/components/profile/details/LocalTime.scss';
 
-const LocalTime = ({ location }: LocalTimeProps) => {
-  const [currentTime, setCurrentTime] = useState('');
+const LocalTime = ({ location, className = '', style }: LocalTimeProps) => {
+  const [currentTime, setCurrentTime] = useState<Date | null>(null);
 
   const timeZone = useMemo(() => getTimezone(location), [location]);
 
@@ -24,17 +25,29 @@ const LocalTime = ({ location }: LocalTimeProps) => {
     }
   })();
 
+  const formattedTime = useMemo(() => {
+    if (!currentTime || !isValidTimeZone || !timeZone) return '--:--:--';
+
+    return new Intl.DateTimeFormat('en-US', {
+      timeZone,
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23',
+    }).format(currentTime);
+  }, [currentTime, isValidTimeZone, timeZone]);
+
   const formattedDate = useMemo(() => {
     if (!currentTime || !isValidTimeZone || !timeZone)
       return 'Date unavailable';
 
-    return new Intl.DateTimeFormat('en-US', {
+    return new Intl.DateTimeFormat('en', {
       timeZone,
       weekday: 'long',
       month: 'long',
       day: 'numeric',
       year: 'numeric',
-    }).format(new Date());
+    }).format(currentTime);
   }, [currentTime, isValidTimeZone, timeZone]);
 
   const formatOffset = useMemo(() => {
@@ -44,34 +57,31 @@ const LocalTime = ({ location }: LocalTimeProps) => {
     const parts = new Intl.DateTimeFormat('en', {
       timeZone,
       timeZoneName: 'shortOffset',
-    }).formatToParts(new Date());
+    }).formatToParts(currentTime);
 
     return parts.find((part) => part.type === 'timeZoneName')?.value ?? 'UTC';
   }, [currentTime, isValidTimeZone, timeZone]);
 
   useEffect(() => {
+    if (!timeZone) return;
+
     const updateTime = () => {
-      // if (!currentTime || !isValidTimeZone || !timeZone) return '--:--:--';
-
-      const formatted = new Intl.DateTimeFormat('en-US', {
-        timeZone,
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hourCycle: 'h23',
-      }).format(new Date());
-
-      setCurrentTime(formatted);
+      setCurrentTime(new Date());
     };
 
     updateTime();
 
     const interval = setInterval(updateTime, 1000);
+
     return () => clearInterval(interval);
   }, [timeZone]);
 
   return (
-    <aside className='local-time' aria-labelledby='local-time-title'>
+    <section
+      className={clsx('local-time', className)}
+      style={style}
+      aria-labelledby='local-time-title'
+    >
       <div className='local-time__container'>
         <div className='local-time__glow' />
 
@@ -106,8 +116,8 @@ const LocalTime = ({ location }: LocalTimeProps) => {
         </header>
 
         <div className='local-time__clock'>
-          <time dateTime={currentTime} className='local-time__clock--digits'>
-            {currentTime}
+          <time dateTime={formattedTime} className='local-time__clock--digits'>
+            {formattedTime}
           </time>
 
           <span className='local-time__clock--date'>{formattedDate}</span>
@@ -125,10 +135,12 @@ const LocalTime = ({ location }: LocalTimeProps) => {
               />
             </div>
 
-            <div className='local-time__info'>
-              <span className='local-time__info--label'>Location</span>
+            <div className='local-time__detail-content'>
+              <span className='local-time__detail-content--label'>
+                Location
+              </span>
 
-              <strong className='local-time__info--value'>
+              <strong className='local-time__detail-content--value'>
                 {location || 'Location unavailable'}
               </strong>
             </div>
@@ -145,10 +157,12 @@ const LocalTime = ({ location }: LocalTimeProps) => {
               />
             </div>
 
-            <div className='local-time__info'>
-              <span className='local-time__info--label'>Timezone</span>
+            <div className='local-time__detail-content'>
+              <span className='local-time__detail-content--label'>
+                Timezone
+              </span>
 
-              <strong className='local-time__info--value'>
+              <strong className='local-time__detail-content--value'>
                 {isValidTimeZone ? timeZone : 'Unknown'}
               </strong>
             </div>
@@ -156,39 +170,8 @@ const LocalTime = ({ location }: LocalTimeProps) => {
             <small>{formatOffset}</small>
           </div>
         </div>
-
-        {/* <div className='local-time__body'>
-          <time dateTime={currentTime} className='local-time__time'>
-            {currentTime}
-          </time>
-
-          <div className='local-time__timezone'>
-            <GlobeIcon
-              size={16}
-              strokeWidth={1.8}
-              role='img'
-              aria-hidden='true'
-              focusable='false'
-            />
-
-            <span className='local-time__timezone--value'>{timezone}</span>
-          </div>
-        </div> */}
-
-        {/* <footer className='local-time__footer'>
-          <time
-            dateTime={formattedWeekDay}
-            className='local-time__footer--week'
-          >
-            {formattedWeekDay}
-          </time>
-
-          <time dateTime={formattedDate} className='local-time__footer--date'>
-            {formattedDate}
-          </time>
-        </footer> */}
       </div>
-    </aside>
+    </section>
   );
 };
 

@@ -1,8 +1,8 @@
 import AchievementSkeleton from './AchievementSkeleton';
-import CurrentTimeSkeleton from './CurrentTimeSkeleton';
+import CurrentTimeSkeleton from './LocalTimeSkeleton';
 import ProfileStatsSkeleton from './ProfileStatsSkeleton';
 import ProfileHeroSkeleton from './ProfileHeroSkeleton';
-import ProfileMetaSkeleton from './ProfileMetaSkeleton';
+import ProfileMetaSkeleton from './ProfileInformationSkeleton';
 import RepositoryCardSkeleton from './RepositoryCardSkeleton';
 
 const ProfileSkeleton = () => {
