@@ -106,8 +106,7 @@ const LocalTime = ({ location, className = '', style }: LocalTimeProps) => {
               </h2>
 
               <p className='local-time__content--description'>
-                Developer&apos;s current time
-                {/* Current timezone */}
+                Your current local time and timezone.
               </p>
             </div>
           </div>

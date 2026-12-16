@@ -12,7 +12,7 @@ export interface ProfileInformationItemType {
   id: string;
   label: string;
   value: string | null;
-  href?: string;
   icon: LucideIcon | React.ComponentType;
   accentColor: string;
+  href?: string;
 }

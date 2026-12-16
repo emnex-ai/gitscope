@@ -58,27 +58,27 @@ const ProfileInformation = ({ profile }: ProfileInformationProps) => {
       label: 'Website',
       value: profile.blog,
       icon: Globe,
+      accentColor: '#34D399',
       href: profile.blog
         ? /^https:\/\//i.test(profile.blog)
           ? profile.blog
           : `https://${profile.blog}`
         : undefined,
-      accentColor: '#34D399',
     },
     {
       id: 'email',
       label: 'Email',
       value: profile.email,
       icon: Mail,
-      href: profile.email ? `mailto:${profile.email}` : undefined,
       accentColor: '#FBBF24',
+      href: profile.email ? `mailto:${profile.email}` : undefined,
     },
     {
       id: 'joined-github',
       label: 'Joined GitHub',
       value: formatDate(profile.created_at),
       icon: CalendarDays,
-      accentColor: '#4F46E5',
+      accentColor: '#F472B6',
     },
   ];
 
@@ -88,16 +88,10 @@ const ProfileInformation = ({ profile }: ProfileInformationProps) => {
       aria-labelledby='profile-information-title'
     >
       <div className='profile-information__container'>
-        {/* <ProfileHeading
-          id='profile-information-title'
-          title='Profile information'
-          description='Personal information about you.'
-        /> */}
-
         <ProfileHeading
           id='profile-information-title'
           title='Profile information'
-          description='A little more about this developer.'
+          description='Your profile details and GitHub account history.'
         />
 
         <div className='profile-information__list'>

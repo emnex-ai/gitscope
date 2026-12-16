@@ -5,11 +5,12 @@ import { useEffect, useState } from 'react';
 
 import LatestRepositories from './LatestRepositories';
 import ProfileHero from './hero/ProfileHero';
-import ProfileDetails from './details/ProfileDetails';
+import DevelopmentFocus from './focus/DevelopmentFocus';
 import Achievements from './Achievements';
 import ActivitySummary from './activity/ActivitySummary';
 import ProfileStats from './stats/ProfileStats';
 import LanguageDistribution from './languageDistribution/LanguageDistribution';
+import ProfileDetails from './details/ProfileDetails';
 
 import ProfileStatsSkeleton from '../skeletons/profile/ProfileStatsSkeleton';
 import ProfileHeroSkeleton from '../skeletons/profile/ProfileHeroSkeleton';
@@ -106,6 +107,8 @@ const ProfileClient = ({
         >
           <LanguageDistribution languages={languages} />
         </motion.section>
+
+        <DevelopmentFocus repositories={repositories} />
 
         <motion.section
           variants={fadeUpVariants}
