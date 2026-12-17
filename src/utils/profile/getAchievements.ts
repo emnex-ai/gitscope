@@ -18,7 +18,7 @@ export const getAchievements = (user: GitHubUser, repos: RepositoryType[]) => {
       icon: Flame,
       title: '100+ Followers',
       description: 'Built a growing developer audience.',
-      accentColor: '#4F46E5'
+      accentColor: '#A78BFA'
     });
   }
 
@@ -28,7 +28,7 @@ export const getAchievements = (user: GitHubUser, repos: RepositoryType[]) => {
       icon: Rocket,
       title: 'Open Source Explorer',
       description: 'Published over 50 repositories.',
-      accentColor: '#22C55E'
+      accentColor: '#60A5FA'
     });
   }
 
@@ -38,7 +38,7 @@ export const getAchievements = (user: GitHubUser, repos: RepositoryType[]) => {
       icon: Trophy,
       title: 'Veteran Developer',
       description: 'GitHub member for over 5 years.',
-      accentColor: '#8B5CF6'
+      accentColor: '#34D399'
     });
   }
 
@@ -48,7 +48,7 @@ export const getAchievements = (user: GitHubUser, repos: RepositoryType[]) => {
       icon: Star,
       title: 'Star Collector',
       description: 'Collected 100+ stars across repositories.',
-      accentColor: '#F59E0B'
+      accentColor: '#FBBF24'
     });
   }
 

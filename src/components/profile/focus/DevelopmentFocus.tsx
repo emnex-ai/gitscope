@@ -1,11 +1,56 @@
 import { Code2, Tags } from 'lucide-react';
 
 import ProfileHeading from '../ProfileHeading';
+
+import { DevelopmentFocusRepository, FocusItem } from '@/types/profile/focus';
 import { DevelopmentFocusProps } from '@/types/profile/focus/development.focus.type';
 
 import '../../../styles/components/profile/focus/DevelopmentFocus.scss';
 
+const getLanguages = (
+  repositories: DevelopmentFocusRepository[],
+): FocusItem[] => {
+  const counts = new Map<string, number>();
+
+  repositories.forEach(({ language }) => {
+    if (!language) return;
+
+    counts.set(language, (counts.get(language) ?? 0) + 1);
+  });
+
+  return Array.from(counts, ([name, count]) => ({
+    name,
+    count,
+  }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 6);
+};
+
+const getTopics = (repositories: DevelopmentFocusRepository[]): FocusItem[] => {
+  const counts = new Map<string, number>();
+
+  repositories.forEach(({ topics = [] }) => {
+    const uniqueTopics = new Set(
+      topics.map((topic) => topic.trim().toLowerCase()).filter(Boolean),
+    );
+
+    uniqueTopics.forEach((topic) => {
+      counts.set(topic, (counts.get(topic) ?? 0) + 1);
+    });
+  });
+
+  return Array.from(counts, ([name, count]) => ({
+    name,
+    count,
+  }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 8);
+};
+
 const DevelopmentFocus = ({ repositories }: DevelopmentFocusProps) => {
+  const topics = getTopics(repositories);
+  const languages = getLanguages(repositories);
+
   return (
     <section className='development-focus'>
       <div className='development-focus__container'>
@@ -35,26 +80,20 @@ const DevelopmentFocus = ({ repositories }: DevelopmentFocusProps) => {
               </div>
             </div>
 
-            <div className='development-focus__tags'>
-              <span className='development-focus__tag'>
-                TypeScript
-                <small>30</small>
-              </span>
-
-              <span className='development-focus__tag'>
-                JavaScript
-                <small>18</small>
-              </span>
-
-              <span className='development-focus__tag'>
-                SCSS
-                <small>50</small>
-              </span>
-            </div>
-
-            <p className='development-focus__empty'>
-              No language information available yet.
-            </p>
+            {languages.length > 0 ? (
+              <div className='development-focus__tags'>
+                {languages.map(({ name, count }) => (
+                  <span key={name} className='development-focus__tag'>
+                    {name}
+                    <small>{count}</small>
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <p className='development-focus__empty'>
+                No language information available yet.
+              </p>
+            )}
           </div>
 
           <div className='development-focus__divider' aria-hidden='true' />
@@ -78,26 +117,20 @@ const DevelopmentFocus = ({ repositories }: DevelopmentFocusProps) => {
               </div>
             </div>
 
-            <div className='development-focus__tags'>
-              <span className='development-focus__tag'>
-                Node.js
-                <small>100</small>
-              </span>
-
-              <span className='development-focus__tag'>
-                React
-                <small>70</small>
-              </span>
-
-              <span className='development-focus__tag'>
-                Next.js
-                <small>10</small>
-              </span>
-            </div>
-
-            <p className='development-focus__empty'>
-              No repository topics available yet.
-            </p>
+            {topics.length > 0 ? (
+              <div className='development-focus__tags'>
+                {topics.map(({ name, count }) => (
+                  <span key={name} className='development-focus__tag'>
+                    {name}
+                    <small>{count}</small>
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <p className='development-focus__empty'>
+                No repository topics available yet.
+              </p>
+            )}
           </div>
         </div>
       </div>

@@ -2,9 +2,9 @@ import { type Metadata } from 'next';
 
 import ProfileClient from '@/components/profile/ProfileClient';
 
-import { MOCK_LANGUAGES } from '@/data/profile/mockLanguages';
-import { MOCK_USER } from '@/data/profile/mockUser';
-import { MOCK_REPOSITORIES } from '@/data/profile/mockRepositories';
+import { MOCK_LANGUAGES } from '@/data/profile/languages.data';
+import { MOCK_USER } from '@/data/profile/user.data';
+import { MOCK_REPOSITORIES } from '@/data/profile/repositories.data';
 
 export const metadata: Metadata = {
   title: 'User profile | GitScope Analytics',

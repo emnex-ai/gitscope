@@ -25,7 +25,7 @@ import { getTotalStars } from '@/utils/profile/getTotalStars';
 import { getAchievements } from '@/utils/profile/getAchievements';
 
 import { ProfileClientProps } from '@/types/profile/profile.client.type';
-import { mockActivitySummary } from '@/data/profile/mockActivitySummary';
+import { mockActivitySummary } from '@/data/profile/activity.summary.data';
 
 import '../../styles/components/profile/ProfileClient.scss';
 

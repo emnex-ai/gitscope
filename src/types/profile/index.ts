@@ -37,6 +37,7 @@ export interface RepositoryType {
   forks_count: number;
   updated_at: string;
   html_url: string;
+  topics?: string[]
 }
 
 export interface AchievementType {

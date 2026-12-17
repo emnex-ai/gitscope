@@ -10,6 +10,7 @@ export const MOCK_REPOSITORIES: RepositoryType[] = [
     forks_count: 18,
     updated_at: '2026-06-22T00:25:15Z',
     html_url: 'https://github.com/esteemayo/gitscope',
+    topics: ['github-api', 'analytics', 'nextjs'],
   },
   {
     id: 2,
@@ -20,6 +21,7 @@ export const MOCK_REPOSITORIES: RepositoryType[] = [
     forks_count: 7,
     updated_at: '2026-06-21T00:23:27Z',
     html_url: 'https://github.com/esteemayo/veyra',
+    topics: ['typescript', 'nodejs', 'nextjs', 'mongodb', 'react', 'express'],
   },
   {
     id: 3,
@@ -30,6 +32,7 @@ export const MOCK_REPOSITORIES: RepositoryType[] = [
     forks_count: 2,
     updated_at: '2026-06-17T01:15:43Z',
     html_url: 'https://github.com/esteemayo/portfolio',
+    topics: ['react', 'nextjs', 'zustand', 'portfolio', 'typescript'],
   },
   {
     id: 4,
@@ -41,6 +44,7 @@ export const MOCK_REPOSITORIES: RepositoryType[] = [
     forks_count: 2500,
     updated_at: '2023-02-02T01:33:26Z',
     html_url: 'https://github.com/esteemayo/overlay-lab',
+    topics: ['react', 'accessibility', 'nextjs'],
   },
   {
     id: 5,
@@ -52,6 +56,7 @@ export const MOCK_REPOSITORIES: RepositoryType[] = [
     forks_count: 300,
     updated_at: '2024-10-29T15:34:58Z',
     html_url: 'https://github.com/esteemayo/albumz-api',
+    topics: ['nodejs', 'mongodb', 'nextjs'],
   },
   {
     id: 6,
@@ -63,6 +68,7 @@ export const MOCK_REPOSITORIES: RepositoryType[] = [
     forks_count: 1300,
     updated_at: '2021-05-12T21:32:19Z',
     html_url: 'https://github.com/esteemayo/ecommerce-store-client',
+    topics: ['ecommerce', 'express', 'zustand'],
   },
   {
     id: 7,
@@ -74,6 +80,7 @@ export const MOCK_REPOSITORIES: RepositoryType[] = [
     forks_count: 3120,
     updated_at: '2025-03-06T16:35:41Z',
     html_url: 'https://github.com/esteemayo/burgers',
+    topics: ['nextjs', 'prisma', 'docker'],
   },
   {
     id: 8,
@@ -85,6 +92,7 @@ export const MOCK_REPOSITORIES: RepositoryType[] = [
     forks_count: 4500,
     updated_at: '2026-01-04T01:30:28Z',
     html_url: 'https://github.com/esteemayo/react-3d-animation',
+    topics: ['react', 'threejs', 'motion'],
   },
   {
     id: 9,
@@ -96,6 +104,7 @@ export const MOCK_REPOSITORIES: RepositoryType[] = [
     forks_count: 9000,
     updated_at: '2025-12-14T01:27:08Z',
     html_url: 'https://github.com/esteemayo/fusion-hub-client',
+    topics: ['react', 'zustand', 'blog', 'api'],
   },
   {
     id: 10,
@@ -107,5 +116,6 @@ export const MOCK_REPOSITORIES: RepositoryType[] = [
     forks_count: 8900,
     updated_at: '2024-10-10T20:37:05Z',
     html_url: 'https://github.com/esteemayo/fusion-hub-server',
+    topics: ['express', 'nodejs', 'mongodb'],
   },
 ];

@@ -1,8 +1,10 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { Globe2, MapPin } from 'lucide-react';
 import clsx from 'clsx';
-import { Clock3, Globe2, MapPin } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+
+import ProfileHeading from '../ProfileHeading';
 
 import { getTimezone } from '@/utils/profile/getTimezone';
 import { LocalTimeProps } from '@/types/profile/details/local.time.type';
@@ -86,30 +88,11 @@ const LocalTime = ({ location, className = '', style }: LocalTimeProps) => {
         <div className='local-time__glow' />
 
         <header className='local-time__header'>
-          <div className='local-time__heading'>
-            <div className='local-time__icon' aria-hidden='true'>
-              <Clock3
-                size={19}
-                strokeWidth={1.8}
-                role='img'
-                aria-hidden='true'
-                focusable='false'
-              />
-            </div>
-
-            <div className='local-time__content'>
-              <h2
-                id='current-time-title'
-                className='local-time__content--title'
-              >
-                Local time
-              </h2>
-
-              <p className='local-time__content--description'>
-                Your current local time and timezone.
-              </p>
-            </div>
-          </div>
+          <ProfileHeading
+            id='local-time-title'
+            title='Local time'
+            description='Your current local time and timezone.'
+          />
 
           <span className='local-time__live'>Live</span>
         </header>
