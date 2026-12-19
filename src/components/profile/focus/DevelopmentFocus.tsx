@@ -1,6 +1,7 @@
 import { Code2, Sparkles, Tags } from 'lucide-react';
 
 import ProfileHeading from '../ProfileHeading';
+import DevelopmentFocusEmptyState from './DevelopmentFocusEmptyState';
 
 import { DevelopmentFocusRepository, FocusItem } from '@/types/profile/focus';
 import { DevelopmentFocusProps } from '@/types/profile/focus/development.focus.type';
@@ -192,9 +193,7 @@ const DevelopmentFocus = ({ repositories }: DevelopmentFocusProps) => {
                 )}
               </>
             ) : (
-              <p className='development-focus__empty-state'>
-                No primary language data available yet.
-              </p>
+              <DevelopmentFocusEmptyState text='No primary language data available yet.' />
             )}
           </div>
 
@@ -253,9 +252,7 @@ const DevelopmentFocus = ({ repositories }: DevelopmentFocusProps) => {
                 </div>
               </>
             ) : (
-              <p className='development-focus__empty-state'>
-                No repository topics have been added yet.
-              </p>
+              <DevelopmentFocusEmptyState text='No repository topics have been added yet.' />
             )}
           </div>
         </div>

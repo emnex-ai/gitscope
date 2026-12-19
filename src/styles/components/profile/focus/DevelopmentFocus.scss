@@ -411,18 +411,4 @@
     color: var(--text-muted);
     transition: color 0.25s ease;
   }
-
-  &__empty-state {
-    text-align: center;
-    font-size: var(--fz-xs);
-    padding: 2.4rem 1.2rem;
-    background-color: color-mix(in srgb, var(--bg-secondary) 25%, transparent);
-    color: var(--text-muted);
-    border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
-    border-radius: 1rem;
-    transition:
-      background-color 0.25s ease,
-      color 0.25s ease,
-      border-color 0.25s ease;
-  }
 }
