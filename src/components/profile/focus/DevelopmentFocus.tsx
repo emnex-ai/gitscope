@@ -1,12 +1,10 @@
-import { Code2, Sparkles, Tags } from 'lucide-react';
-
+import PrimaryLanguageBreakdown from './PrimaryLanguageBreakdown';
 import ProfileHeading from '../ProfileHeading';
-import DevelopmentFocusEmptyState from './DevelopmentFocusEmptyState';
+import RepositoryTopicBreakdown from './RepositoryTopicBreakdown';
 
 import { DevelopmentFocusRepository, FocusItem } from '@/types/profile/focus';
 import { DevelopmentFocusProps } from '@/types/profile/focus/development.focus.type';
 
-import { getLanguageColor } from '@/utils/getLanguageColor';
 import '../../../styles/components/profile/focus/DevelopmentFocus.scss';
 
 const getLanguages = (
@@ -58,13 +56,8 @@ const DevelopmentFocus = ({ repositories }: DevelopmentFocusProps) => {
     0,
   );
 
-  const topLanguage = languages[0];
-
   const getShare = (count: number) =>
     totalLanguageRepos > 0 ? (count / totalLanguageRepos) * 100 : 0;
-
-  const hasLanguages = languages.length > 0;
-  const hasTopics = topics.length > 0;
 
   return (
     <section className='development-focus'>
@@ -83,178 +76,9 @@ const DevelopmentFocus = ({ repositories }: DevelopmentFocusProps) => {
         </header>
 
         <div className='development-focus__content'>
-          <div className='development-focus__languages'>
-            <div className='development-focus__section-heading'>
-              <div>
-                <h3>Primary languages</h3>
+          <PrimaryLanguageBreakdown languages={languages} getShare={getShare} />
 
-                <p>Languages detected across your repositories.</p>
-              </div>
-
-              <span className='development-focus__section-icon'>
-                <Code2
-                  size={17}
-                  strokeWidth={1.8}
-                  role='img'
-                  aria-hidden='true'
-                  focusable='false'
-                />
-              </span>
-            </div>
-
-            {hasLanguages ? (
-              <>
-                <div
-                  className='development-focus__language-distribution'
-                  role='img'
-                  aria-label='Distribution of primary languages across repositories'
-                >
-                  {languages.map((language) => {
-                    const { name, count } = language;
-
-                    const share = getShare(count);
-                    const accentColor = getLanguageColor(name);
-
-                    return (
-                      <span
-                        key={name}
-                        className='development-focus__distribution-segment'
-                        style={
-                          {
-                            '--language-accent': accentColor,
-                            '--language-share': `${share}%`,
-                          } as React.CSSProperties
-                        }
-                      />
-                    );
-                  })}
-                </div>
-
-                <div className='development-focus__language-list'>
-                  {languages.map((language, index) => {
-                    const { name, count } = language;
-
-                    const share = getShare(count);
-                    const accentColor = getLanguageColor(name);
-
-                    return (
-                      <div
-                        key={name}
-                        className={`development-focus__language-item ${index === 0 ? 'development-focus__featured-language' : ''}`}
-                        style={
-                          {
-                            '--language-accent': accentColor,
-                            '--language-share': `${share}%`,
-                          } as React.CSSProperties
-                        }
-                      >
-                        <div className='development-focus__language-info'>
-                          <span className='development-focus__language-name'>
-                            {name}
-                          </span>
-
-                          <span className='development-focus__language-count'>
-                            {count}
-                          </span>
-                        </div>
-
-                        <div className='development-focus__language-metrics'>
-                          <div className='development-focus__progress-track'>
-                            <span className='development-focus__progress-fill' />
-                          </div>
-
-                          <span className='development-focus__language-percentage'>
-                            {share.toFixed(0)}%
-                          </span>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {topLanguage && (
-                  <div className='development-focus__top-language'>
-                    <span className='development-focus__top-language-icon'>
-                      <Sparkles
-                        size={16}
-                        strokeWidth={1.8}
-                        role='img'
-                        aria-hidden='true'
-                        focusable='false'
-                      />
-                    </span>
-
-                    <div>
-                      <span>Most represented primary language</span>
-
-                      <strong>{topLanguage.name}</strong>
-                    </div>
-                  </div>
-                )}
-              </>
-            ) : (
-              <DevelopmentFocusEmptyState text='No primary language data available yet.' />
-            )}
-          </div>
-
-          <div className='development-focus__topics'>
-            <div className='development-focus__section-heading'>
-              <div>
-                <h3>Repository topics</h3>
-
-                <p>Topics you&apos;ve added to your repositories.</p>
-              </div>
-
-              <span className='development-focus__section-icon'>
-                <Tags
-                  size={17}
-                  strokeWidth={1.8}
-                  role='img'
-                  aria-hidden='true'
-                  focusable='false'
-                />
-              </span>
-            </div>
-
-            {hasTopics ? (
-              <>
-                <div className='development-focus__topic-summary'>
-                  <strong>{topics.length}</strong>
-
-                  <span>Frequent topics</span>
-                </div>
-
-                <div className='development-focus__topic-list'>
-                  {topics.map((topic, index) => {
-                    const { name, count } = topic;
-
-                    return (
-                      <div
-                        key={name}
-                        className='development-focus__topic-item'
-                        style={
-                          {
-                            '--topic-index': index,
-                          } as React.CSSProperties
-                        }
-                      >
-                        <span className='development-focus__topic-name'>
-                          <span>#</span>
-                          {name}
-                        </span>
-
-                        <span className='development-focus__topic-count'>
-                          {count}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </>
-            ) : (
-              <DevelopmentFocusEmptyState text='No repository topics have been added yet.' />
-            )}
-          </div>
+          <RepositoryTopicBreakdown topics={topics} />
         </div>
       </div>
     </section>

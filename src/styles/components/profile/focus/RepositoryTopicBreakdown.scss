@@ -1,3 +1,161 @@
 @use '../../../abstracts/mixins' as *;
 @use '../../../abstracts/animation';
 @use '../../../abstracts/responsive' as bp;
+
+.repository-topic-breakdown {
+  min-width: 0;
+  padding-left: 2.8rem;
+  border-left: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  transition: border-color 0.25s ease;
+
+  @media (max-width: 56.25em) {
+    padding: 2.6rem 0 0;
+    border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    border-left: 0;
+  }
+
+  &__section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+
+    min-width: 0;
+    margin-bottom: 2.2rem;
+
+    div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      min-width: 0;
+
+      h3 {
+        display: inline-block;
+        text-transform: capitalize;
+        text-rendering: optimizeLegibility;
+        font-weight: 550;
+        font-size: var(--fz-sm);
+        color: inherit;
+        line-height: 1.1;
+      }
+
+      p {
+        font-size: var(--fz-xxs);
+        color: var(--text-muted);
+        transition: color 0.25s ease;
+      }
+    }
+  }
+
+  &__section-icon {
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 3.4rem;
+    height: 3.4rem;
+    background-color: color-mix(
+      in srgb,
+      var(--color-blue-800, var(--color-purple-500)) 12%,
+      transparent
+    );
+    color: var(--color-blue-800, var(--color-purple-500));
+    border: 1px solid
+      color-mix(
+        in srgb,
+        var(--color-blue-800, var(--color-purple-500)) 18%,
+        transparent
+      );
+    border-radius: 1rem;
+
+    svg {
+      width: 1.7rem;
+      height: 1.7rem;
+      color: currentColor;
+      stroke: currentColor;
+    }
+  }
+
+  &__topic-summary {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+
+    margin-bottom: 1.8rem;
+
+    strong {
+      font-weight: 700;
+      font-size: 2.8rem;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: 'tnum';
+      letter-spacing: -1px;
+      color: inherit;
+    }
+
+    span {
+      font-size: var(--fz-xxs);
+      color: var(--text-muted);
+      transition: color 0.25s ease;
+    }
+  }
+
+  &__topic-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(min-content, 1fr));
+    gap: 1rem;
+
+    @media (max-width: 33.75em) {
+      grid-template-columns: minmax(min-content, 1fr);
+    }
+  }
+
+  &__topic-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+
+    min-width: 0;
+    padding: 1.1rem 1rem;
+    background-color: var(--bg-secondary);
+    border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    border-radius: 0.9rem;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease;
+
+    &:hover {
+      border-color: color-mix(
+        in srgb,
+        var(--color-blue-800) 45%,
+        var(--border)
+      );
+    }
+  }
+
+  &__topic-name {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 550;
+    font-size: var(--fz-xxs);
+    color: inherit;
+    overflow: hidden;
+
+    span {
+      margin-right: 3px;
+      color: var(--color-blue-800);
+    }
+  }
+
+  &__topic-count {
+    flex-shrink: 0;
+
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+    color: var(--text-muted);
+    transition: color 0.25s ease;
+  }
+}

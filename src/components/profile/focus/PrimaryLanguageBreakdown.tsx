@@ -1,7 +1,136 @@
-import '../../../styles/components/profile/focus/PrimaryLanguageBreakdown.scss';
+import clsx from 'clsx';
+import { Code2, Sparkles } from 'lucide-react';
 
-const PrimaryLanguageBreakdown = () => {
-  return <div>PrimaryLanguageBreakdown</div>;
+import DevelopmentFocusEmptyState from './DevelopmentFocusEmptyState';
+
+import { FocusItem } from '@/types/profile/focus';
+import { getLanguageColor } from '@/utils/getLanguageColor';
+
+import '../../../styles/components/profile/focus/PrimaryLanguageBreakdown.scss';
+import DevelopmentFocusHeading from './DevelopmentFocusHeading';
+
+interface PrimaryLanguageBreakdownProps {
+  languages: FocusItem[];
+  getShare(count: number): number;
+  className?: string;
+  style?: React.CSSProperties;
+}
+
+const PrimaryLanguageBreakdown = ({
+  languages,
+  getShare,
+  className,
+  style,
+}: PrimaryLanguageBreakdownProps) => {
+  const topLanguage = languages[0];
+  const hasLanguages = languages.length > 0;
+
+  return (
+    <div
+      className={clsx('primary-language-breakdown', className)}
+      style={style}
+    >
+      <DevelopmentFocusHeading
+        title='Primary languages'
+        description='Languages detected across your repositories.'
+        icon={Code2}
+      />
+
+      {hasLanguages ? (
+        <>
+          <div
+            className='primary-language-breakdown__language-distribution'
+            role='img'
+            aria-label='Distribution of primary languages across repositories'
+          >
+            {languages.map((language) => {
+              const { name, count } = language;
+
+              const share = getShare(count);
+              const accentColor = getLanguageColor(name);
+
+              return (
+                <span
+                  key={name}
+                  className='primary-language-breakdown__distribution-segment'
+                  style={
+                    {
+                      '--language-accent': accentColor,
+                      '--language-share': `${share}%`,
+                    } as React.CSSProperties
+                  }
+                />
+              );
+            })}
+          </div>
+
+          <div className='primary-language-breakdown__language-list'>
+            {languages.map((language, index) => {
+              const { name, count } = language;
+
+              const share = getShare(count);
+              const accentColor = getLanguageColor(name);
+
+              return (
+                <div
+                  key={name}
+                  className={`primary-language-breakdown__language-item ${index === 0 ? 'primary-language-breakdown__featured-language' : ''}`}
+                  style={
+                    {
+                      '--language-accent': accentColor,
+                      '--language-share': `${share}%`,
+                    } as React.CSSProperties
+                  }
+                >
+                  <div className='primary-language-breakdown__language-info'>
+                    <span className='primary-language-breakdown__language-name'>
+                      {name}
+                    </span>
+
+                    <span className='primary-language-breakdown__language-count'>
+                      {count}
+                    </span>
+                  </div>
+
+                  <div className='primary-language-breakdown__language-metrics'>
+                    <div className='primary-language-breakdown__progress-track'>
+                      <span className='primary-language-breakdown__progress-fill' />
+                    </div>
+
+                    <span className='primary-language-breakdown__language-percentage'>
+                      {share.toFixed(0)}%
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {topLanguage && (
+            <div className='primary-language-breakdown__top-language'>
+              <span className='primary-language-breakdown__top-language-icon'>
+                <Sparkles
+                  size={16}
+                  strokeWidth={1.8}
+                  role='img'
+                  aria-hidden='true'
+                  focusable='false'
+                />
+              </span>
+
+              <div>
+                <span>Most represented primary language</span>
+
+                <strong>{topLanguage.name}</strong>
+              </div>
+            </div>
+          )}
+        </>
+      ) : (
+        <DevelopmentFocusEmptyState text='No primary language data available yet.' />
+      )}
+    </div>
+  );
 };
 
 export default PrimaryLanguageBreakdown;
