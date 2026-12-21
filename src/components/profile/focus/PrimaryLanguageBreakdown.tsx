@@ -1,13 +1,17 @@
 import clsx from 'clsx';
 import { Code2, Sparkles } from 'lucide-react';
 
+import DevelopmentFocusHeading from './DevelopmentFocusHeading';
 import DevelopmentFocusEmptyState from './DevelopmentFocusEmptyState';
 
 import { FocusItem } from '@/types/profile/focus';
 import { getLanguageColor } from '@/utils/getLanguageColor';
 
 import '../../../styles/components/profile/focus/PrimaryLanguageBreakdown.scss';
-import DevelopmentFocusHeading from './DevelopmentFocusHeading';
+
+type CustomCSSProperties = React.CSSProperties & {
+  '--accent-color': string;
+};
 
 interface PrimaryLanguageBreakdownProps {
   languages: FocusItem[];
@@ -15,6 +19,8 @@ interface PrimaryLanguageBreakdownProps {
   className?: string;
   style?: React.CSSProperties;
 }
+
+const LANGUAGE_ACCENT = '#A78BFA';
 
 const PrimaryLanguageBreakdown = ({
   languages,
@@ -28,7 +34,12 @@ const PrimaryLanguageBreakdown = ({
   return (
     <div
       className={clsx('primary-language-breakdown', className)}
-      style={style}
+      style={
+        {
+          '--accent-color': LANGUAGE_ACCENT,
+          ...style,
+        } as CustomCSSProperties
+      }
     >
       <DevelopmentFocusHeading
         title='Primary languages'
@@ -127,7 +138,7 @@ const PrimaryLanguageBreakdown = ({
           )}
         </>
       ) : (
-        <DevelopmentFocusEmptyState text='No primary language data available yet.' />
+        <DevelopmentFocusEmptyState type='languages' />
       )}
     </div>
   );

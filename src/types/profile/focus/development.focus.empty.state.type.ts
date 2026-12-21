@@ -1,5 +1,5 @@
 export interface DevelopmentFocusEmptyStateProps {
-  text: string;
+  type: 'languages' | 'topics'
   className?: string;
   style?: React.CSSProperties;
 }

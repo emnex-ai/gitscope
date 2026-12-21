@@ -1,17 +1,24 @@
 import clsx from 'clsx';
 import { Tags } from 'lucide-react';
 
+import DevelopmentFocusHeading from './DevelopmentFocusHeading';
 import DevelopmentFocusEmptyState from './DevelopmentFocusEmptyState';
 
 import { FocusItem } from '@/types/profile/focus';
 
 import '../../../styles/components/profile/focus/RepositoryTopicBreakdown.scss';
 
+type CustomCSSProperties = React.CSSProperties & {
+  '--accent-color': string;
+};
+
 interface RepositoryTopicBreakdownProps {
   topics: FocusItem[];
   className?: string;
   style?: React.CSSProperties;
 }
+
+const TOPIC_ACCENT = '#2DD4BF';
 
 const RepositoryTopicBreakdown = ({
   topics,
@@ -23,25 +30,18 @@ const RepositoryTopicBreakdown = ({
   return (
     <div
       className={clsx('repository-topic-breakdown', className)}
-      style={style}
+      style={
+        {
+          '--accent-color': TOPIC_ACCENT,
+          ...style,
+        } as CustomCSSProperties
+      }
     >
-      <div className='repository-topic-breakdown__section-heading'>
-        <div>
-          <h3>Repository topics</h3>
-
-          <p>Topics you&apos;ve added to your repositories.</p>
-        </div>
-
-        <span className='repository-topic-breakdown__section-icon'>
-          <Tags
-            size={17}
-            strokeWidth={1.8}
-            role='img'
-            aria-hidden='true'
-            focusable='false'
-          />
-        </span>
-      </div>
+      <DevelopmentFocusHeading
+        title='Repository topics'
+        description="Topics you've added to your repositories."
+        icon={Tags}
+      />
 
       {hasTopics ? (
         <>
@@ -79,7 +79,7 @@ const RepositoryTopicBreakdown = ({
           </div>
         </>
       ) : (
-        <DevelopmentFocusEmptyState text='No repository topics have been added yet.' />
+        <DevelopmentFocusEmptyState type='topics' />
       )}
     </div>
   );
