@@ -1,15 +1,7 @@
 import clsx from 'clsx';
-import { type LucideIcon } from 'lucide-react';
+import { DevelopmentFocusHeadingProps } from '@/types/profile/focus/development.focus.heading.type';
 
 import '../../../styles/components/profile/focus/DevelopmentFocusHeading.scss';
-
-interface DevelopmentFocusHeadingProps {
-  title: string;
-  description: string;
-  icon: LucideIcon | React.ComponentType;
-  className?: string;
-  style?: React.CSSProperties;
-}
 
 const DevelopmentFocusHeading = ({
   title,

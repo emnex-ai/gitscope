@@ -12,11 +12,12 @@ import ProfileStats from './stats/ProfileStats';
 import LanguageDistribution from './languageDistribution/LanguageDistribution';
 import ProfileDetails from './details/ProfileDetails';
 
-import ProfileStatsSkeleton from '../skeletons/profile/ProfileStatsSkeleton';
-import ProfileHeroSkeleton from '../skeletons/profile/ProfileHeroSkeleton';
 import RepositoryCardSkeleton from '../skeletons/profile/RepositoryCardSkeleton';
+import ProfileHeroSkeleton from '../skeletons/profile/ProfileHeroSkeleton';
+import DevelopmentFocusSkeleton from '../skeletons/profile/DevelopmentFocusSkeleton';
 import AchievementSkeleton from '../skeletons/profile/AchievementSkeleton';
 import ActivitySummarySkeleton from '../skeletons/profile/activity/ActivitySummarySkeleton';
+import ProfileStatsSkeleton from '../skeletons/profile/ProfileStatsSkeleton';
 
 import { pageVariants } from '@/animations/page';
 import { fadeUpVariants } from '@/animations/fade';
@@ -108,7 +109,11 @@ const ProfileClient = ({
           <LanguageDistribution languages={languages} />
         </motion.section>
 
-        <DevelopmentFocus repositories={repositories} />
+        {isLoadingRepo ? (
+          <DevelopmentFocusSkeleton />
+        ) : (
+          <DevelopmentFocus repositories={repositories} />
+        )}
 
         <motion.section
           variants={fadeUpVariants}

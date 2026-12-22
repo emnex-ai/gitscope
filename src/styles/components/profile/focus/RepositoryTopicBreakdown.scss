@@ -56,7 +56,17 @@
     min-width: 0;
     padding: 1.1rem 1rem;
     background-color: var(--bg-secondary);
-    border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    background-color: color-mix(
+      in srgb,
+      var(--accent-color) 2%,
+      var(--bg-secondary)
+    );
+    border: 1px solid
+      color-mix(
+        in srgb,
+        var(--accent-color, var(--color-blue-800)) 18%,
+        var(--border)
+      );
     border-radius: 0.9rem;
     transition:
       background-color 0.25s ease,

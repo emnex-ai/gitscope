@@ -67,6 +67,10 @@
     @media (max-width: 33.75em) {
       padding: 0.6rem 0.8rem;
     }
+
+    @include bp.sm {
+      display: none;
+    }
   }
 
   &__content {

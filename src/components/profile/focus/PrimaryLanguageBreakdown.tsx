@@ -4,21 +4,14 @@ import { Code2, Sparkles } from 'lucide-react';
 import DevelopmentFocusHeading from './DevelopmentFocusHeading';
 import DevelopmentFocusEmptyState from './DevelopmentFocusEmptyState';
 
-import { FocusItem } from '@/types/profile/focus';
 import { getLanguageColor } from '@/utils/getLanguageColor';
+import { PrimaryLanguageBreakdownProps } from '@/types/profile/focus/primary.language.breakdown.type';
 
 import '../../../styles/components/profile/focus/PrimaryLanguageBreakdown.scss';
 
 type CustomCSSProperties = React.CSSProperties & {
   '--accent-color': string;
 };
-
-interface PrimaryLanguageBreakdownProps {
-  languages: FocusItem[];
-  getShare(count: number): number;
-  className?: string;
-  style?: React.CSSProperties;
-}
 
 const LANGUAGE_ACCENT = '#A78BFA';
 

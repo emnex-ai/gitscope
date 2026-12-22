@@ -53,6 +53,10 @@
       color-mix(in srgb, var(--accent-color, --color-blue-800) 18%, transparent);
     border-radius: 1rem;
 
+    @include bp.sm {
+      display: none;
+    }
+
     svg {
       width: 1.7rem;
       height: 1.7rem;

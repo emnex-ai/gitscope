@@ -126,11 +126,15 @@
     padding: 1.3rem;
     background-color: color-mix(
       in srgb,
-      var(--color-purple-500) 6%,
+      var(--accent-color, var(--color-purple-500)) 6%,
       transparent
     );
     border: 1px solid
-      color-mix(in srgb, var(--color-purple-500) 13%, transparent);
+      color-mix(
+        in srgb,
+        var(--accent-color, var(--color-purple-500)) 13%,
+        transparent
+      );
     border-radius: 1.1rem;
 
     div {
@@ -165,10 +169,10 @@
     height: 3.4rem;
     background-color: color-mix(
       in srgb,
-      var(--color-purple-500) 12%,
+      var(--accent-color, var(--color-purple-500)) 12%,
       transparent
     );
-    color: var(--color-purple-500);
+    color: var(--accent-color, var(--color-purple-500));
     border-radius: 0.9rem;
   }
 }

@@ -4,19 +4,12 @@ import { Tags } from 'lucide-react';
 import DevelopmentFocusHeading from './DevelopmentFocusHeading';
 import DevelopmentFocusEmptyState from './DevelopmentFocusEmptyState';
 
-import { FocusItem } from '@/types/profile/focus';
-
+import { RepositoryTopicBreakdownProps } from '@/types/profile/focus/repository.topic.breakdown.type';
 import '../../../styles/components/profile/focus/RepositoryTopicBreakdown.scss';
 
 type CustomCSSProperties = React.CSSProperties & {
   '--accent-color': string;
 };
-
-interface RepositoryTopicBreakdownProps {
-  topics: FocusItem[];
-  className?: string;
-  style?: React.CSSProperties;
-}
 
 const TOPIC_ACCENT = '#2DD4BF';
 
